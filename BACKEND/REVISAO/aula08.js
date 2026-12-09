@@ -3,14 +3,14 @@ const fs = require("node:fs");
 const arquivo = __dirname + "/produtos.json";
 
 if(!fs.existsSync(arquivo)){
-    fs.watchFile(arquivo, "[]", "utf8");
+    fs.writeFileSync(arquivo, "[]", "utf8");
 }
 
 let produtos;
 try{
     const texto = fs.readFileSync(arquivo, "utf8");
     produtos = JSON.parse(texto);
-    if (!arrayBuffer.isArray(produtos)) {
+    if (!array.isArray(produtos)) {
         throw new Error("o arquivo precisa conter um array.")
     }
 } catch(erro) {
